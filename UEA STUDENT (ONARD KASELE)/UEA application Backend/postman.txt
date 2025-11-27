@@ -1,0 +1,100 @@
+L'application est en cours d'exécution sur http://localhost:3000.
+
+Nous devons d'abord peupler la base de données.
+
+Méthode : POST
+URL : http://localhost:8080/api/students
+Body (raw, JSON):
+{
+    "nom": "Lovelace",
+    "postNom": "Ada",
+    "matricule": "INFO-001",
+    "faculte": "Informatique",
+    "email": "ada.lovelace@example.com"
+}
+
+
+(Vous devriez recevoir une réponse avec l'étudiant créé et son id, qui sera probablement 1)
+
+Méthode : POST
+URL : http://localhost:3000/api/students
+Body (raw, JSON):
+{
+    "nom": "Turing",
+    "postNom": "Alan",
+    "matricule": "MATH-001",
+    "faculte": "Mathématiques",
+    "email": "alan.turing@example.com"
+}
+
+
+(L'id de cet étudiant sera probablement 2)
+
+Méthode : POST
+URL : http://localhost:3000/api/courses
+Body (raw, JSON):
+{
+    "nom": "Histoire"
+    "code":"0012"
+    "crédits": 20
+    "enseignant": "Prof. Knuth"
+}
+
+
+(Le cours créé aura probablement l'id 1)
+
+Maintenant, lions les étudiants au cours que nous avons créé.
+
+Méthode : POST
+URL : http://localhost:3000/api/students/1/enroll/1 (Cela inscrit l'étudiant avec l'id 1 (Ada) au cours avec l'id 1)
+Body : Aucun
+Faites de même pour le deuxième étudiant :
+
+Méthode : POST
+URL : http://localhost:3000/api/students/2/enroll/1 (Cela inscrit l'étudiant avec l'id 2 (Alan) au cours avec l'id 1)
+Body : Aucun
+Vous pouvez maintenant exécuter ces requêtes pour obtenir les informations souhaitées.
+
+Pour voir les cours auxquels l'étudiant Ada Lovelace (id: 1) est inscrite :
+
+Méthode : GET
+URL : http://localhost:3000/api/students/1/courses
+Body : Aucun
+Réponse attendue : Une liste contenant le cours "Algorithmique Avancée".
+
+[
+    {
+        "id": 1,
+        "nom": "Algorithmique Avancée",
+        "description": "Étude des algorithmes complexes et des structures de données.",
+        "duree": 60,
+        "enseignant": "Prof. Knuth"
+    }
+]
+
+
+Pour voir tous les étudiants inscrits au cours "Algorithmique Avancée" (id: 1) :
+
+Méthode : GET
+URL : http://localhost:3000/api/courses/1/students
+Body : Aucun
+Réponse attendue : Une liste contenant les deux étudiants, Ada et Alan.
+
+[
+    {
+        "id": 1,
+        "nom": "Lovelace",
+        "postNom": "Ada",
+        "matricule": "INFO-001",
+        "faculte": "Informatique",
+        "email": "ada.lovelace@example.com"
+    },
+    {
+        "id": 2,
+        "nom": "Turing",
+        "postNom": "Alan",
+        "matricule": "MATH-001",
+        "faculte": "Mathématiques",
+        "email": "alan.turing@example.com"
+    }
+]

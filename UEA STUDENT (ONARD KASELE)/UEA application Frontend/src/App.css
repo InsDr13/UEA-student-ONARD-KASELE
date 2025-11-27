@@ -1,0 +1,12 @@
+.App {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.App div {
+  margin-bottom: 15px;
+}
+
+.App label {
+  margin-right: 10px;
+}

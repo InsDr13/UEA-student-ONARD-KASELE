@@ -6,6 +6,8 @@ L'application utilise REACT.JS en frontend et Spring boot en Backend.
 
 Le API REST sont crée au niveau du backend pour alimenter le frontend. 
 
+Avec une Base de donnée MySQL (WAMPSERVER).
+
 Voici une petite documentation.
 Etape 1: Lancer le server backend spring
 
@@ -41,4 +43,5 @@ Body (raw, JSON):
 Méthode : POST
 URL : http://localhost:3000/api/students/1/enroll/1 (Cela inscrit l'étudiant avec l'id 1 (Ada) au cours avec l'id 1)
 Body : Aucun
+
 
